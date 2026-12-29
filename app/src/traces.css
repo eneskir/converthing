@@ -1,0 +1,17 @@
+/* What a file tells. It opens beside the panel, over the picture, so that both are seen. */
+.traces { position: fixed; inset: 66px calc(anchor(--sheet right) - 12px) auto auto; margin: 0; width: min(426px, 60vw); max-height: calc(100vh - 82px); overflow: hidden auto; padding: 4px 8px; border: 1px solid var(--frame); border-radius: 8px; background: var(--paper); color: var(--ink); box-shadow: 0 10px 30px rgb(24 24 24 / 16%); }
+.traces fieldset { position: relative; min-width: 0; margin: 0; padding: 12px 10px 10px; border: 0; }
+.traces fieldset + fieldset { border-top: 1px solid var(--line); }
+.traces legend { float: left; width: 100%; margin-bottom: 8px; padding: 0; font-size: 13px; line-height: 20px; color: var(--soft); }
+.traces .link { position: absolute; top: 12px; right: 10px; font-size: 13px; line-height: 20px; text-decoration: none; }
+.traces .link:hover { text-decoration: underline; }
+.traces label { clear: both; display: grid; grid-template-columns: 18px minmax(0, 150px) minmax(0, 1fr); align-items: center; gap: 10px; min-height: 32px; }
+.traces input { margin: 0; translate: 0 -1px; }
+.traces b { font-weight: 520; }
+.traces b span { display: inline-block; max-width: 100%; }
+.traces .mark { padding: 0 7px; margin-left: -7px; }
+.traces small { font-size: 13px; color: var(--soft); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.traces p { clear: both; margin: 4px 0 4px 28px; font-size: 13px; line-height: 18px; color: var(--soft); }
+.settle { clear: both; margin: 4px 0 4px 28px; }
+.settle .joined { width: 220px; }
+.traces .settle p { margin: 8px 0 0; }

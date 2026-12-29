@@ -1,0 +1,23 @@
+/* A page that was read, and the word of it that somebody looks at. */
+.read { background: #fff; color: #1b1b1b; }
+.read svg { display: block; width: 100%; height: 100%; fill: currentColor; }
+.read text { cursor: text; white-space: pre; }
+.hard { position: absolute; box-sizing: content-box; padding-bottom: 1px; border-bottom: 2px dotted #1b1b1b; border-radius: 0; cursor: text; }
+.hard:focus-visible { outline: 2px solid #1b1b1b; outline-offset: 2px; }
+.opened { position: absolute; outline: 2px solid #1b1b1b; outline-offset: 3px; pointer-events: none; anchor-name: --opened; }
+.ways { flex: none; display: flex; align-items: center; gap: 24px; }
+.editor {
+  position: fixed; inset: auto; margin: 14px; width: 360px; padding: 16px; border: 0; border-radius: 10px; color: var(--ink); background: var(--paper);
+  box-shadow: 0 0 0 1px var(--frame), 0 16px 40px rgb(0 0 0 / 45%);
+  position-anchor: --opened; position-area: bottom center; position-try-fallbacks: flip-block, right, left;
+}
+.piece { position: relative; height: 80px; overflow: hidden; border-radius: 6px; background: #fff; }
+.piece img { position: absolute; max-width: none; }
+.editor form { display: flex; align-items: stretch; gap: 10px; margin-top: 14px; }
+.editor .field { flex: 1; min-width: 0; margin: 0; }
+.editor .plain { flex: none; min-width: 74px; height: auto; padding: 0 16px; border-radius: 6px; font-weight: 600; box-shadow: inset 0 0 0 1px var(--frame); }
+.editor .plain:hover { box-shadow: inset 0 0 0 1px var(--ink); }
+.joined.two-looks { display: grid; width: 100%; grid-template-columns: 1fr 1fr; }
+.two-looks button { width: auto; height: 32px; padding: 0 8px; font-weight: 600; box-shadow: inset 0 0 0 1px var(--frame); }
+.two-looks button:hover:enabled { box-shadow: inset 0 0 0 1px var(--ink); }
+.two-looks button[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--ink); }

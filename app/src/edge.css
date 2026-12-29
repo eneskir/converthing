@@ -1,0 +1,5 @@
+/* Rows to drop files on, at the edge of the screen. */
+body:has(.edge) { background: var(--paper); }
+.edge { list-style: none; margin: 0; padding: 11px; display: grid; gap: 7px; }
+.edge li { height: 53px; padding: 0 18px; display: flex; align-items: center; font-weight: 600; background: var(--chrome); border-radius: var(--round); white-space: nowrap; }
+.edge li[data-aimed] { background: var(--mark); color: var(--on-mark); }

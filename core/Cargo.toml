@@ -1,0 +1,25 @@
+[package]
+name = "converter"
+version = "0.1.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+publish = false
+
+[dependencies]
+clerk = { path = "../clerk" }
+clap = { version = "4.6", features = ["derive"] }
+flate2 = "1.1"
+jxl = { version = "=0.8.0", default-features = false, features = ["sse42", "avx"] }
+parcel = { path = "../parcel" }
+plist = { version = "1.10", default-features = false }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+tether = { path = "../tether" }
+thiserror = "2"
+windows = { version = "0.62.2", features = ["Data_Pdf", "Foundation", "Foundation_Collections", "Globalization", "Graphics_Imaging", "Media_Core", "Media_Ocr", "Media_SpeechSynthesis", "Storage_Streams", "UI"] }
+
+[profile.release]
+lto = "thin"
+
+[lints.rust]
+unsafe_code = "forbid"

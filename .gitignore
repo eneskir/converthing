@@ -1,0 +1,12 @@
+__pycache__/
+target/
+/app/dist/
+/app/src-tauri/gen/
+node_modules/
+.venv/
+/out/
+*.procreate
+*.psd
+*.psb
+*.ai
+*.cdr

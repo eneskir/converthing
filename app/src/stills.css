@@ -1,0 +1,45 @@
+/* A moment of a video: the picture and, below it, the whole video as a strip. */
+.film { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 20px; padding: 28px var(--in) 20px; }
+.film .now { flex: 1; min-height: 0; display: grid; place-items: center; container-type: size; }
+.film .shot { background: var(--empty); }
+.film .shot img { width: 100%; height: 100%; display: block; object-fit: contain; }
+/* The whole place is for the part that is kept. */
+.film .table.small { height: 100%; margin: 0; }
+.film .table.small .frame { padding: 0; }
+.strip { flex: none; position: relative; height: 52px; touch-action: none; }
+.strip .run { display: flex; height: 100%; overflow: hidden; border-radius: var(--round); background: var(--empty); }
+.strip .run > * { flex: 1; min-width: 0; height: 100%; object-fit: cover; opacity: 0.55; }
+.strip i { position: absolute; top: -6px; bottom: -6px; width: 4px; margin-left: -2px; border-radius: 2px; background: #fff; box-shadow: 0 0 0 1px rgb(24 24 24 / 40%); }
+.strip i[hidden] { display: none; }
+.strip i::before { content: ""; position: absolute; left: -4px; right: -4px; top: 50%; height: 20px; margin-top: -10px; border-radius: 6px 3px 3px 6px; background: #fff; box-shadow: 0 0 0 1px rgb(24 24 24 / 40%); }
+.strip i[aria-disabled="true"] { opacity: 0.6; }
+.times { flex: none; display: flex; justify-content: space-between; margin-top: -8px; font-size: 13px; line-height: 20px; color: var(--soft); font-variant-numeric: tabular-nums; }
+@media (forced-colors: active) { .strip i, .strip i::before { forced-color-adjust: none; } }
+
+.kinds.ways .joined { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: auto; }
+.kinds.ways .joined button { padding: 0 6px; }
+
+/* As many beside each other as are well seen; a tall one takes less of the width. */
+.leaves.stills { --least: 150px; grid-template-columns: repeat(auto-fill, minmax(var(--least), 1fr)); gap: 18px 16px; }
+.leaves.stills[data-tall] { --least: 84px; }
+.leaves.stills .leaf { grid-template-rows: auto 20px; gap: 6px; }
+.leaves.stills .paper { aspect-ratio: var(--shape); }
+.leaves.stills .paper img { width: 100%; height: 100%; object-fit: cover; }
+.leaves.stills .leaf:hover .paper { box-shadow: 0 0 0 1px var(--line); }
+.leaves.stills .no { line-height: 20px; }
+.leaves.stills .room { grid-column: 1 / -1; }
+
+.onpage { flex: 1; min-width: 0; display: grid; place-items: center; container-type: size; margin: 28px var(--in); }
+.onpage .paper { display: grid; place-items: center; color: var(--soft); }
+.onpage .paper img { width: 100%; height: 100%; }
+.onpage progress { width: 96px; }
+
+/* In the panel of one file among others. */
+.says > .film, .says > .onpage { flex: none; height: 172px; margin: 16px 0 0; padding: 0; }
+.says > .film { gap: 12px; }
+.says > .film:has(.strip) { height: 222px; }
+.says .strip { height: 36px; margin-bottom: 6px; }
+
+@media (max-width: 800px) {
+  .kinds.ways .joined button { padding: 0 4px; font-size: 13px; }
+}

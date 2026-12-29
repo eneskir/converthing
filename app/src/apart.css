@@ -1,0 +1,26 @@
+/* The original, the result and their difference in one place. */
+.apart { flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; }
+.apart .seen { flex: 1; position: relative; min-height: 0; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); overflow: hidden; }
+.apart .seen > img { position: absolute; inset: 0; width: 100%; height: 100%; padding: 28px; object-fit: contain; }
+/* All of them stand exactly where the original did, so that a glance tells them apart. */
+.apart .seen[data-scale] > img { padding-bottom: 56px; }
+.apart .seen > img[data-exact] { padding: 0; }
+.apart .seen[data-moves] { cursor: grab; touch-action: none; }
+.apart .seen[data-moves]:active { cursor: grabbing; }
+.apart .sides { flex: none; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 12px; padding: 12px 28px 20px; }
+.apart .sides .joined { grid-column: 2; grid-template-columns: repeat(3, minmax(max-content, 1fr)); }
+.apart .sides.two .joined { grid-template-columns: repeat(2, minmax(max-content, 1fr)); }
+.apart .sides .joined button { padding: 0 12px; }
+/* It comes only with the comparison and must not make the row taller, or the picture would move. */
+.apart .sides .act { grid-column: 1; grid-row: 1; justify-self: start; margin-block: -8px; }
+.apart .sides .act[aria-pressed="true"] { font-weight: 600; box-shadow: inset 0 0 0 1px var(--edge); }
+.apart .sides small { grid-column: 3; justify-self: end; font-size: 13px; line-height: 18px; color: var(--soft); text-align: right; }
+.apart.small { flex: none; margin-top: 16px; }
+.apart.small .seen { min-height: 120px; grid-template: auto / minmax(0, 1fr); }
+.apart.small .seen > img { position: static; height: auto; max-height: 220px; padding: 0; }
+.apart.small .sides { grid-template-columns: minmax(0, 1fr); gap: 6px; padding: 10px 0 0; }
+.apart.small .sides > * { grid-column: 1; justify-self: stretch; text-align: left; }
+.apart.small .sides .act { display: none; }
+/* Where a picture has no background, squares show that one sees through. */
+.seen[data-clear] img { background: repeating-conic-gradient(var(--clear-dark) 0 25%, var(--clear-light) 0 50%) 0 0 / 24px 24px; }
+.apart .seen .look { width: 100%; height: 100%; }

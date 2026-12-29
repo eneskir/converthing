@@ -1,0 +1,20 @@
+/* With several rows chosen each goes on to the panel by itself, and neighbours are one body. */
+.files .sheet:has(.rows[data-several])::after { content: none; }
+.files .rows[data-several] .row[data-open] { position: relative; anchor-name: none; --up: 14px; --down: 14px; }
+.files .rows[data-several] .row[data-open] + .row[data-open] { --up: 0px; border-top-left-radius: 0; }
+.files .rows[data-several] .row[data-open]:has(+ .row[data-open]) { --down: 0px; border-bottom-left-radius: 0; }
+.rows[data-several] .row[data-open]::before, .rows[data-several] .row[data-open]::after { content: ""; position: absolute; right: -12px; width: 14px; pointer-events: none; }
+.rows[data-several] .row[data-open]::after { top: 0; bottom: 0; background: var(--chrome); }
+.rows[data-several] .row[data-open]::before {
+  top: -14px; bottom: -14px;
+  background:
+    radial-gradient(circle at 0 0, transparent 13.5px, var(--chrome) 14px) 0 0 / 14px var(--up) no-repeat,
+    radial-gradient(circle at 0 100%, transparent 13.5px, var(--chrome) 14px) 0 100% / 14px var(--down) no-repeat;
+}
+/* Under the last row there are 12 to the end of the list: more would make it scroll. */
+.files .rows[data-several] .row[data-open]:last-child::before {
+  bottom: -12px;
+  background:
+    radial-gradient(circle at 0 0, transparent 13.5px, var(--chrome) 14px) 0 0 / 14px var(--up) no-repeat,
+    radial-gradient(circle at 0 14px, transparent 13.5px, var(--chrome) 14px) 0 100% / 14px 12px no-repeat;
+}

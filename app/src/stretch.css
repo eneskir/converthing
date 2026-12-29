@@ -1,0 +1,15 @@
+/* The part of a sound or a video that is kept, on a strip of all of it. */
+.stretch { flex: none; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 0 var(--in) 20px; }
+.sheet:has(> .stretch) { flex-direction: column; }
+.stretch .strip .run > * { opacity: 1; }
+.stretch .bars { align-items: center; gap: 0.35%; padding: 0; }
+.stretch .bars span { flex: 1; border-radius: 3px; background: var(--edge); }
+.stretch .gone { position: absolute; top: 0; bottom: 0; background: color-mix(in srgb, var(--paper) 78%, transparent); }
+.stretch .kept { position: absolute; top: 0; bottom: 0; border-block: 2px solid var(--edge); pointer-events: none; }
+.stretch .kept[data-chosen] { border-color: var(--mark); }
+.stretch .strip i { cursor: ew-resize; }
+.stretch .strip i::after { content: ""; position: absolute; inset: 0 -10px; }
+.stretch .strip i[data-chosen], .stretch .strip i[data-chosen]::before { background: var(--mark); }
+.stretch .strip i[data-side="to"]::before { border-radius: 3px 6px 6px 3px; }
+.says > .stretch { margin-top: 14px; padding: 0; }
+@media (forced-colors: active) { .stretch .kept, .stretch .bars span { forced-color-adjust: none; } }
